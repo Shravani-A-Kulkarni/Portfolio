@@ -1,0 +1,44 @@
+/* src/index.css */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body {
+  @apply min-h-screen bg-cover bg-center bg-no-repeat;
+  background-image: url("/assets/BG.png");
+  scroll-behavior: smooth;
+}
+#root {
+  height: 100%;
+}
+/* Custom styles for the pill navbar / hero overlay */
+.nav-pill {
+  @apply bg-gradient-to-r from-[#2813b4] to-[#4436ff] backdrop-blur-xl shadow-xl rounded-full;
+  box-shadow: 0 14px 0 rgba(0, 0, 0, 0.55);
+}
+
+/* Slight gloss on button */
+.gloss-btn {
+  box-shadow: 0 8px 0 rgba(0, 0, 0, 0.45);
+  border-radius: 9999px;
+  transform: translateY(0);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.gloss-btn:active {
+  transform: translateY(4px);
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.35);
+}
+
+/* Hero overlay for subtle darkening of BG */
+.hero-overlay {
+  background: rgba(0, 0, 0, 0.18);
+  backdrop-filter: blur(1px);
+}
+
+/* small responsive tweaks */
+@media (max-width: 640px) {
+  .nav-pill {
+    padding: 0.25rem 0.6rem;
+  }
+}
